@@ -1,0 +1,45 @@
+# A counterexample to PatternMiner's `conj:kl-genus-zero`
+
+The appendix of *PatternMiner: Automated Mathematical Discovery Through LLM-Guided Training and Interpretation of Small Models* (Zeng, Hasan, Yang, Meng, Kvinge; [arXiv:2611.33966v1](https://arxiv.org/abs/2611.33966)) states:
+
+> **Conjecture (conj:kl-genus-zero).** For every uncompressible type-A interval $[x,w]$ with connected transposition graph and odd length $d$, if $G(x,w)=0$, then $[q^{(d-1)/2}]P_{x,w}(q)\le 1$.
+
+Here $G(x,w)=(d-m-c+2)/2$, where $m$ is the number of positions and $c$ is the number of cycles of $x^{-1}w$, fixed points included.
+
+**The conjecture is false.** Each pair below satisfies every hypothesis, yet its top Kazhdan–Lusztig coefficient is larger than 1. Permutations are in zero-based one-line notation, with `a`=10, `b`=11 and `c`=12.
+
+| | $x$ | $w$ | $d$ | $c$ | $G$ | $P_{x,w}(q)$ | $\mu=[q^{(d-1)/2}]P$ |
+|---|---|---|---|---|---|---|---|
+| $S_{10}$ | `0543219876` | `5789023461` | 11 | 3 | 0 | $1+11q+38q^2+56q^3+33q^4+4q^5$ | **4** |
+| $S_{12}$ | `10765432ba98` | `479ab0135682` | 13 | 3 | 0 | $1+15q+70q^2+143q^3+134q^4+50q^5+4q^6$ | **4** |
+| $S_{13}$ | `54b2a10c87639` | `abc4567890123` | 15 | 4 | 0 | $1+21q+159q^2+549q^3+901q^4+646q^5+148q^6+7q^7$ | **7** |
+
+- **$S_{10}$ is the smallest possible rank.** McLarnan and Warrington showed that every $\mu$ in $S_n$ for $n\le 9$ is 0 or 1.
+- **The $S_{12}$ pair is in the class $(m,d,c)=(12,13,3)$** that the paper's Theorem `thm:kl-twelve` singles out, the one this conjecture was meant to exclude.
+- **What this does not affect:** combinatorial invariance, and the paper's other conjecture, `conj:kl-descent`.
+
+## Check it
+
+```sh
+sh run_all.sh
+```
+
+This runs two programs:
+1. **`check_structure.py`** (Python 3, standard library only) recomputes every hypothesis from scratch for all three pairs: Bruhat order, odd length, uncompressibility (Warrington's $D_{x,w}$ cancellation test, as defined in the paper's appendix), a saturated chain and its transposition graph, and $G$.
+2. **`klrec.cpp`** (C++17) computes $P_{x,w}$ exactly, with the standard simple-reflection recurrence in exact integer arithmetic. It takes about 0.3 s for $S_{10}$ and about 30 s for $S_{12}$. The $S_{13}$ pair takes much longer; run `./klrec 54b2a10c87639 abc4567890123` to check it.
+
+**Other independent computations:**
+- The $S_{12}$ polynomial was also computed with du Cloux's Coxeter3 ([tscrim/coxeter](https://github.com/tscrim/coxeter)) and with a third engine.
+- The $S_{10}$ polynomial was computed by two separately written engines: `klrec` here, and the search engine that found the pair.
+- The $S_{13}$ value was computed by three variants of one engine, which was validated on Warrington's published $S_{13}$ value $\mu=796$. It has not yet been confirmed by Coxeter3.
+
+**Lean.** `lean/` (Lean 4 v4.36.0, core only, no Mathlib) proves that the $S_{12}$ pair satisfies every hypothesis of the conjecture: it is a permutation pair, $x\le w$ in Bruhat order, $d=13$, $c=3$, it is uncompressible, it has an explicit saturated chain with a connected transposition graph, and $G=0$. The proofs use `decide` only. `#print axioms` reports no axioms at all. The value of $\mu$ is **not** proved in Lean. The interval has 38,080 elements, too many for kernel reduction.
+
+## Credit
+
+- **The $S_{12}$ pair is not a new interval.** It is a subinterval of Warrington's published $\mu=26$ example, $10765432ba98\le 789ab1234560$ ([arXiv:1010.3961](https://arxiv.org/abs/1010.3961)), and values $\mu=4$ in $S_{10}$ go back to McLarnan–Warrington. What is new here is only that these explicit intervals lie in the conjecture's genus-zero class.
+- **Software:** Coxeter3 is by Fokko du Cloux.
+
+## How this was produced
+
+Arush Wadhawan directed AI agents: Claude Opus 5.5 together with AI coding agents. They searched for the pairs, wrote the checking code and the Lean file, and recomputed each hypothesis independently. No human expert has reviewed this yet. Corrections are welcome.
