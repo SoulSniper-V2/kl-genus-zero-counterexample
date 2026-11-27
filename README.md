@@ -35,6 +35,22 @@ This runs two programs:
 
 **Lean.** `lean/` (Lean 4 v4.36.0, core only, no Mathlib) proves that the $S_{12}$ pair satisfies every hypothesis of the conjecture: it is a permutation pair, $x\le w$ in Bruhat order, $d=13$, $c=3$, it is uncompressible, it has an explicit saturated chain with a connected transposition graph, and $G=0$. The proofs use `decide` only. `#print axioms` reports no axioms at all. The value of $\mu$ is **not** proved in Lean. The interval has 38,080 elements, too many for kernel reduction.
 
+
+## An infinite family, and growing mu
+
+[family/](family/FAMILY.md) gives explicit pairs $(x_t,w_t)$ in $S_{3t+7}$, for every $t\ge0$, that satisfy every hypothesis of the conjecture: uncompressible, connected transposition graph, $d=7+4t$, $c=t+2$, $G=0$. The normalized R-polynomial is $z^{2t+5}(1+z^2)^{t+1}$. The write-up has proofs of these facts. `python3 family/verify_formulas.py` checks the chains and cycles for $t\le100$.
+
+| t | n | x | w | d | mu |
+|---:|---:|---|---|---:|---:|
+| 0 | 7 | 2106435 | 6234501 | 7 | 1 |
+| 1 | 10 | 4210976538 | 9456780123 | 11 | 4 |
+| 2 | 13 | 54b2a10c87639 | abc4567890123 | 15 | 7 |
+| 3 | 16 | 654de2cb10f9873a | bcdef456789a0123 | 19 | 10 |
+| 4 | 19 | 7654fgh2edc10ia983b | cdefghi456789ab0123 | 23 | 14 |
+| 5 | 22 | 87654hijk2gfed10lba93c | defghijkl456789abc0123 | 27 | 19 |
+
+The values for $t\le3$ were computed with Warrington's klc program and a separate C++ engine (klc-cpp). The values for $t=4,5$ come from klc-cpp alone. We conjecture that mu is unbounded on the genus-zero class. This is not proved.
+
 ## Credit
 
 - **The $S_{12}$ pair is not a new interval.** It is a subinterval of Warrington's published $\mu=26$ example, $10765432ba98\le 789ab1234560$ ([arXiv:1010.3961](https://arxiv.org/abs/1010.3961)), and values $\mu=4$ in $S_{10}$ go back to McLarnan–Warrington. What is new here is only that these explicit intervals lie in the conjecture's genus-zero class.
@@ -42,4 +58,4 @@ This runs two programs:
 
 ## How this was produced
 
-Arush Wadhawan directed AI agents: Claude Opus 5.5 together with AI coding agents. They searched for the pairs, wrote the checking code and the Lean file, and recomputed each hypothesis independently. No human expert has reviewed this yet. Corrections are welcome.
+Arush Wadhawan directed AI agents: Claude Opus 5.5 together with AI coding agents, and GPT-6.2 Sol (OpenAI), which built the infinite family in family/. They searched for the pairs, wrote the checking code and the Lean file, and recomputed each hypothesis independently. No human expert has reviewed this yet. Corrections are welcome.
