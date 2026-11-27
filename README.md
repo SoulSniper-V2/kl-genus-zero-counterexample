@@ -38,7 +38,7 @@ This runs two programs:
 
 ## An infinite family, and growing mu
 
-[family/](family/FAMILY.md) gives explicit pairs $(x_t,w_t)$ in $S_{3t+7}$, for every $t\ge0$, that satisfy every hypothesis of the conjecture: uncompressible, connected transposition graph, $d=7+4t$, $c=t+2$, $G=0$. The write-up proves these facts. An independent re-implementation also checked them for $t\le40$. `python3 family/verify_formulas.py` checks the chains and cycles for $t\le100$. The normalized R-polynomial appears to be $z^{2t+5}(1+z^2)^{t+1}$. This was checked by an independent recursion for $t\le3$ and by path enumeration for $t\le10$. The written argument for all $t$ is only a sketch.
+[family/](family/FAMILY.md) gives explicit pairs $(x_t,w_t)$ in $S_{3t+7}$, for every $t\ge0$, that satisfy every hypothesis of the conjecture: uncompressible, connected transposition graph, $d=7+4t$, $c=t+2$, $G=0$. The write-up proves these facts. An independent re-implementation also checked them for $t\le40$. `python3 family/verify_formulas.py` checks the chains and cycles for $t\le100$. The normalized R-polynomial appears to be $z^{2t+5}(1+z^2)^{t+1}$. This was checked for $t\le10$ by two methods: an independent descent recursion and path enumeration. The written argument for all $t$ is only a sketch.
 
 | t | n | x | w | d | mu |
 |---:|---:|---|---|---:|---:|
