@@ -54,6 +54,7 @@ The values for $t\le3$ were computed with Warrington's klc program and a separat
 ## Credit
 
 - **The $S_{12}$ pair is not a new interval.** It is a subinterval of Warrington's published $\mu=26$ example, $10765432ba98\le 789ab1234560$ ([arXiv:1010.3961](https://arxiv.org/abs/1010.3961)), and values $\mu=4$ in $S_{10}$ go back to McLarnan–Warrington. What is new here is only that these explicit intervals lie in the conjecture's genus-zero class.
+- **Prior genus-zero examples (found after our first commit).** Goertzen, Lacabanne, Tubbenhauer and Vaz give a linear family with $\mu=m+1$ in $S_{3m+3}$ ([arXiv:2610.34982](https://arxiv.org/abs/2610.34982), Remark 9A.1, and `linear_mu_and_webs_summary.pdf`, dated 6 November 2026, in [github.com/dtubbenhauer/mu](https://github.com/dtubbenhauer/mu)). Both predate PatternMiner. Its members are also genus zero in PatternMiner's sense. We checked their first two pairs: zero-based $x=210876543ba9$, $y=821b67450a93$ in $S_{12}$ ($d=13$, $c=3$, uncompressible, connected, $G=0$, $\mu=4$ by Warrington's klc) and the $S_{15}$ pair ($G=0$, $\mu=5$). So that family already contradicts the conjecture. Our block family is a different family: its ranks are $3t+7$ and theirs are $3m+3$. Its computed $\mu$ values grow faster (19 in $S_{22}$, against 7 for theirs in $S_{21}$), but unlike theirs, its growth is not proved.
 - **Software:** Coxeter3 is by Fokko du Cloux.
 
 ## How this was produced
