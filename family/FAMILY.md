@@ -1,6 +1,6 @@
 # NEW CONSTRUCTION — connected genus-zero Bruhat intervals
 
-**PROVED.** Explicit pairs $(x_t,w_t)$ satisfy all the structural hypotheses of PatternMiner’s `conj:kl-genus-zero` for every integer $t\ge0$. They reproduce the three earlier pairs and simultaneously contain the preceding level as permutation patterns. The normalized $R$-polynomial is $z^{2t+5}(1+z^2)^{t+1}$.
+**PROVED.** Explicit pairs $(x_t,w_t)$ satisfy all the structural hypotheses of PatternMiner’s `conj:kl-genus-zero` for every integer $t\ge0$. They reproduce the three earlier pairs and simultaneously contain the preceding level as permutation patterns. The normalized $R$-polynomial is $z^{2t+5}(1+z^2)^{t+1}$ for $t\le10$. The written argument for all $t$ is a sketch. An independent referee found gaps: it does not handle non-cover Bruhat edges, and the forcing steps and the suffix factorization are not proved.
 
 **COMPUTED.** The Kazhdan–Lusztig coefficients at the degree bound for levels $0,\ldots,5$ are $1,4,7,10,14,19$. Warrington’s original C engine independently reproduced the full $S_{16}$ polynomial.
 
@@ -53,7 +53,7 @@ $$
 2G=(7+4t)-(7+3t)-(t+2)+2=0.
 $$
 
-## Increasing paths and the $R$-polynomial — PROVED
+## Increasing paths and the $R$-polynomial — PROOF SKETCH (computer-checked for $t\le10$)
 
 Use Dyer’s increasing-path formula with the lexicographic reflection order on position transpositions $(i,j)$. It is a reflection order since $(i,j)<(i,k)<(j,k)$ for $i<j<k$. An increasing path processes first coordinates $i$ in order. If the current value at $i$ agrees with $w_i$, there is no swap at this first coordinate. Otherwise the final swap at $i$ must use the current position of $w_i$. Before it, a path can use an increasing subsequence of the intervening values strictly between the current value and $w_i$. This follows from the strict increase in the value at $i$ during all upward swaps with first coordinate $i$.
 
