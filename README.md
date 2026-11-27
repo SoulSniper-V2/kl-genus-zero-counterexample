@@ -48,8 +48,10 @@ This runs two programs:
 | 3 | 16 | 654de2cb10f9873a | bcdef456789a0123 | 19 | 10 |
 | 4 | 19 | 7654fgh2edc10ia983b | cdefghi456789ab0123 | 23 | 14 |
 | 5 | 22 | 87654hijk2gfed10lba93c | defghijkl456789abc0123 | 27 | 19 |
+| 6 | 25 | 987654jklmn2ihgfe10ocba3d | efghijklmno456789abcd0123 | 31 | 25 |
+| 7 | 28 | a987654lmnopq2kjihgf10rdcb3e | fghijklmnopqr456789abcde0123 | 35 | 32 |
 
-The values for $t\le3$ were computed with Warrington's klc program and a separate C++ engine (klc-cpp). The values for $t=4,5$ come from klc-cpp alone. We conjecture that mu is unbounded on the genus-zero class. This is not proved.
+The values for $t\le3$ were computed with Warrington's klc program and a separate C++ engine (klc-cpp). The values for $t=4,\dots,7$ come only from variants of klc-cpp, and $t=6,7$ were computed on symmetric orientations of the pairs. For $2\le t\le7$ the data fit $\mu=4+\binom{t+1}{2}$. That would be quadratic growth, against linear growth for the Goertzen–Lacabanne–Tubbenhauer–Vaz family (see Credit). This is a conjecture and is not proved.
 
 ## Credit
 
