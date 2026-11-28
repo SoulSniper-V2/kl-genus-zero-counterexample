@@ -50,8 +50,9 @@ This runs two programs:
 | 5 | 22 | 87654hijk2gfed10lba93c | defghijkl456789abc0123 | 27 | 19 |
 | 6 | 25 | 987654jklmn2ihgfe10ocba3d | efghijklmno456789abcd0123 | 31 | 25 |
 | 7 | 28 | a987654lmnopq2kjihgf10rdcb3e | fghijklmnopqr456789abcde0123 | 35 | 32 |
+| 8 | 31 | ba987654nopqrst2mlkjihg10uedc3f | ghijklmnopqrstu456789abcdef0123 | 39 | 40 |
 
-The values for $t\le4$ were computed with Warrington's klc program and a separate C++ engine (klc-cpp), which agree on the full polynomials (for $t=4$: $1,48,845,7383,35719,99806,161455,146464,69375,15319,1245,14$). The values for $t=5,6,7$ come only from variants of klc-cpp, and $t=6,7$ were also computed on symmetric orientations of the pairs. For $2\le t\le7$ the data fit $\mu=4+\binom{t+1}{2}$. That would be quadratic growth, against linear growth for the Goertzen–Lacabanne–Tubbenhauer–Vaz family (see Credit). This is a conjecture and is not proved.
+The values for $t\le4$ were computed with Warrington's klc program and a separate C++ engine (klc-cpp), which agree on the full polynomials (for $t=4$: $1,48,845,7383,35719,99806,161455,146464,69375,15319,1245,14$). The values for $t=5,\dots,8$ come only from variants of klc-cpp, and $t=6,7,8$ were also computed on symmetric orientations of the pairs ($t=8$ with a coefficient-only variant of the engine, on two different orientations). For $2\le t\le8$ the data fit $\mu=4+\binom{t+1}{2}$. That would be quadratic growth, against linear growth for the Goertzen–Lacabanne–Tubbenhauer–Vaz family (see Credit). This is a conjecture and is not proved.
 
 ## Credit
 
