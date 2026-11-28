@@ -38,7 +38,7 @@ This runs two programs:
 
 ## An infinite family, and growing mu
 
-[family/](family/FAMILY.md) gives explicit pairs $(x_t,w_t)$ in $S_{3t+7}$, for every $t\ge0$, that satisfy every hypothesis of the conjecture: uncompressible, connected transposition graph, $d=7+4t$, $c=t+2$, $G=0$. The write-up proves these facts. An independent re-implementation also checked them for $t\le40$. `python3 family/verify_formulas.py` checks the chains and cycles for $t\le100$. The normalized R-polynomial is $z^{2t+5}(1+z^2)^{t+1}$ for every $t$. The proof is in [family/R_PROOF.md](family/R_PROOF.md). An independent referee found it sound, and two separate methods confirm the formula for $t\le10$.
+[family/](family/FAMILY.md) gives explicit pairs $(x_t,w_t)$ in $S_{3t+7}$, for every $t\ge0$, that satisfy every hypothesis of the conjecture: uncompressible, connected transposition graph, $d=7+4t$, $c=t+2$, $G=0$. The write-up proves these facts, and [lean-family/](lean-family/README.md) proves them in Lean for every $t$ (theorem `family_hypotheses_all`, Lean 4 v4.36.0 + Mathlib, no `sorry` or `native_decide`; `#print axioms` reports only `propext`, `Classical.choice` and `Quot.sound`). As in the $S_{12}$ file, the value of $\mu$ is not part of the Lean proof. An independent re-implementation also checked them for $t\le40$. `python3 family/verify_formulas.py` checks the chains and cycles for $t\le100$. The normalized R-polynomial is $z^{2t+5}(1+z^2)^{t+1}$ for every $t$. The proof is in [family/R_PROOF.md](family/R_PROOF.md). An independent referee found it sound, and two separate methods confirm the formula for $t\le10$.
 
 | t | n | x | w | d | mu |
 |---:|---:|---|---|---:|---:|
