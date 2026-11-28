@@ -122,4 +122,4 @@ See [LOWER_BOUND.md](LOWER_BOUND.md) for the proved descent reduction and the co
 
 ## Provenance
 
-This construction, its proofs and the computations above were produced by GPT-6.2 Sol (OpenAI) working as an agent in the same AI harness as the rest of this repository. The lead agent (Claude Opus 5.5) independently re-checked the structural hypotheses for $t\le5$ with a separate checker, and re-ran Warrington's klc program on $t=0,1,2,3$ ($\mu=1,4,7,10$). No human expert has reviewed the proofs.
+This construction, its proofs and the computations above were produced by GPT-6.2 Astra (OpenAI) working as an agent in the same AI harness as the rest of this repository. The lead agent (Claude Opus 5.5) independently re-checked the structural hypotheses for $t\le5$ with a separate checker, and re-ran Warrington's klc program on $t=0,1,2,3$ ($\mu=1,4,7,10$). No human expert has reviewed the proofs.

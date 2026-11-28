@@ -62,4 +62,4 @@ The values for $t\le4$ were computed with Warrington's klc program and a separat
 
 ## How this was produced
 
-Arush Wadhawan directed AI agents: Claude Opus 5.5 together with AI coding agents, and GPT-6.2 Sol (OpenAI), which built the infinite family in family/. They searched for the pairs, wrote the checking code and the Lean file, and recomputed each hypothesis independently. No human expert has reviewed this yet. Corrections are welcome.
+Arush Wadhawan directed AI agents: Claude Opus 5.5 together with AI coding agents, and GPT-6.2 Astra (OpenAI), which built the infinite family in family/. They searched for the pairs, wrote the checking code and the Lean file, and recomputed each hypothesis independently. No human expert has reviewed this yet. Corrections are welcome.
